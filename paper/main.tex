@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Multiplicative Complexity of Matrix Multiplication over F₂ Exceeds 2n²},
+  pdfauthor={Yuki Obuchi},
+  pdfsubject={Lower bounds on the number of AND gates for matrix multiplication over F₂},
+  pdfkeywords={multiplicative complexity, matrix multiplication, XOR-AND circuits, circuit lower bounds, Lean 4},
+  pdfcreator={LaTeX},
+}
+% Environments numbered exactly as in the source note.
+\newtheorem{innertheorem}{Theorem}
+\newenvironment{theorem}[1]{\renewcommand\theinnertheorem{#1}\innertheorem}{\endinnertheorem}
+\newtheorem{innerlemma}{Lemma}
+\newenvironment{lemma}[1]{\renewcommand\theinnerlemma{#1}\innerlemma}{\endinnerlemma}
+\newtheorem{innerproposition}{Proposition}
+\newenvironment{proposition}[1]{\renewcommand\theinnerproposition{#1}\innerproposition}{\endinnerproposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{remarks}{Remarks}
+\newtheorem*{caution}{Caution}
+% Notation
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_2}
+\DeclareMathOperator{\agr}{agr}
+\DeclareMathOperator{\chainop}{chain}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\MM}{\mathrm{MM}}
+\title{Multiplicative Complexity of Matrix Multiplication over $\mathbb F_2$ Exceeds $2n^2$}
+\author{Yuki Obuchi}
+\date{Research note, first published 2026-12-04\\ \small \url{https://github.com/ObuchiYuki/f2-matmul-and-complexity}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the multiplicative complexity of $n\times n$ matrix multiplication over $\mathbb F_2$ in the model of XOR--AND circuits: AND gates of fan-in~2, XOR gates and constants free, exact computation on all inputs, and no restriction on depth or on the degree of intermediate results. In this model, matrix multiplication needs at least $2n^2+\lfloor n/100\rfloor+1$ AND gates for every $n\ge 400$, and more than $(2+1/128)n^2$ AND gates for every $n\ge 10^6$. Earlier lower bounds of $2n^2$ or more are for bilinear or quadratic circuits; in the general model, the linear-algebra baseline of this note is $2n^2-n$. Measured against the number $m=2n^2$ of inputs, the bound is about $1.004\,m$; other explicit functions reach about $2m$ (Boyar--Find). The theorem for $n\ge400$ is machine-checked in Lean~4, and the larger constant is certified by exact computation. The results were developed with AI assistance and checked by AI models of two families. This note has not been peer-reviewed.
+\end{abstract}
+
+\input{body.tex}
+
+\section*{Verification and formalization}
+Lean~4 proves Theorem~2, together with the floor-chain lemma and the projection lemma, with no \texttt{sorry} and only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Theorem~1 and Theorem~3 are certified by \texttt{verify.py}, using exact rational arithmetic; that script is an independent implementation written from this note. Theorem~1's certificate (about $10^9$ integer operations) is beyond kernel evaluation and is not formalized. Definitions are in \texttt{lean/MMAnd/Defs.lean}.
+
+\section*{Acknowledgments}
+The argument was found, and its proofs, verifier and Lean formalization were drafted and checked, with the help of AI assistants (Claude by Anthropic; Gemini by Google for an independent cross-check). The author reviewed the final statements.
+
+\input{refs.tex}
+
+\vfill
+\noindent\small This note is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The accompanying code is MIT-licensed.
+\end{document}

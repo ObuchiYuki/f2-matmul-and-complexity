@@ -1,0 +1,41 @@
+{
+  "title": "Multiplicative Complexity of Matrix Multiplication over F_2 Exceeds 2n^2",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>In the model of XOR&ndash;AND circuits over F<sub>2</sub> (fan-in-2 AND gates, XOR and constants free, exact on all inputs, no restriction on depth or degree), n&times;n matrix multiplication needs at least 2n<sup>2</sup> + &lfloor;n/100&rfloor; + 1 AND gates for every n &ge; 400, and more than (2 + 1/128)n<sup>2</sup> AND gates for every n &ge; 10<sup>6</sup>. Earlier lower bounds of 2n<sup>2</sup> or more are for bilinear or quadratic circuits; in the general model the linear-algebra baseline is 2n<sup>2</sup> &minus; n. Measured against the 2n<sup>2</sup> inputs, the bound is about 1.004 times the number of inputs, so it is not a record ratio for explicit functions. The n &ge; 400 theorem is machine-checked in Lean 4; the larger constants are certified by an independent exact-arithmetic verifier. Developed with AI assistance and checked by AI models of two families; not peer-reviewed.</p>",
+  "creators": [
+    {
+      "name": "Obuchi, Yuki"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "multiplicative complexity",
+    "matrix multiplication",
+    "AND gates",
+    "circuit lower bounds",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:cs/0201001",
+      "relation": "cites",
+      "scheme": "arxiv",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1407.6169",
+      "relation": "cites",
+      "scheme": "arxiv",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/ObuchiYuki/f2-matmul-and-complexity",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "version": "1.0.0"
+}

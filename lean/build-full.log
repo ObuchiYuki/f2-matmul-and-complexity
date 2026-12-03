@@ -1,0 +1,670 @@
+== Defs
+== Circuit
+MMAnd/Circuit.lean:161:12: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+== Agree
+MMAnd/Agree.lean:24:8: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMod.card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MMAnd/Agree.lean:45:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+== Mat
+MMAnd/Mat.lean:31:0: warning: automatically included section variable(s) unused in theorem `MMAnd.finrank_map_add_inf_ker`:
+  [FiniteDimensional F2 W']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F2 W'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:44:0: warning: automatically included section variable(s) unused in theorem `MMAnd.finrank_map_le_target`:
+  [FiniteDimensional F2 V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F2 V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:48:0: warning: automatically included section variable(s) unused in theorem `MMAnd.exists_compl_within`:
+  [FiniteDimensional F2 V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F2 V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:61:0: warning: automatically included section variable(s) unused in theorem `MMAnd.z2_smul_cases`:
+  [FiniteDimensional F2 V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F2 V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:76:0: warning: automatically included section variable(s) unused in theorem `MMAnd.exists_le_finrank_eq`:
+  [FiniteDimensional F2 V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F2 V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:100:8: warning: automatically included section variable(s) unused in theorem `MMAnd.dotB_apply`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:111:0: warning: automatically included section variable(s) unused in theorem `MMAnd.dotB_refl`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:118:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_dotPerp`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:128:0: warning: automatically included section variable(s) unused in theorem `MMAnd.finrank_le_card`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:152:8: warning: automatically included section variable(s) unused in theorem `MMAnd.rowL_apply`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:153:8: warning: automatically included section variable(s) unused in theorem `MMAnd.colL_apply`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:179:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_rowAnn`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:181:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_colAnn`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:183:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_bilAnn`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:200:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_colKer`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:202:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_rowKer`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:237:0: warning: automatically included section variable(s) unused in theorem `MMAnd.CG.weaken`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:240:0: warning: automatically included section variable(s) unused in theorem `MMAnd.CG.zero`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:243:0: warning: automatically included section variable(s) unused in theorem `MMAnd.CG.of_reach`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:250:0: warning: automatically included section variable(s) unused in theorem `MMAnd.bilAnn_bot_left`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:256:0: warning: automatically included section variable(s) unused in theorem `MMAnd.bilAnn_bot_right`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:278:0: warning: automatically included section variable(s) unused in theorem `MMAnd.dest_le`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:289:0: warning: automatically included section variable(s) unused in theorem `MMAnd.exists_ne_entry`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:310:0: warning: automatically included section variable(s) unused in theorem `MMAnd.colKer_antitone`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:313:0: warning: automatically included section variable(s) unused in theorem `MMAnd.rowKer_antitone`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:325:0: warning: automatically included section variable(s) unused in theorem `MMAnd.gam_le`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:347:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_ker_psiL`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:359:0: warning: automatically included section variable(s) unused in theorem `MMAnd.finrank_dual_sub`:
+  [Fintype κ]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:534:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_trS`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:540:0: warning: automatically included section variable(s) unused in theorem `MMAnd.trS_mono`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:549:0: warning: automatically included section variable(s) unused in theorem `MMAnd.trS_inf`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:551:0: warning: automatically included section variable(s) unused in theorem `MMAnd.finrank_trS`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Mat.lean:623:7: warning: Variable name `K'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _K'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+== Bil
+MMAnd/Bil.lean:34:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Xm_mkIn`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:36:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Ym_mkIn`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:38:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Xm_add`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:39:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Ym_add`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:40:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Xm_zero`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:41:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Ym_zero`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:43:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mkIn_Xm_Ym`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:49:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_add_right`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:52:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_add_left`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:55:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_smul_left`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:58:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_comm`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:62:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_mul`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:106:0: warning: automatically included section variable(s) unused in theorem `MMAnd.allGates_valid`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:111:0: warning: automatically included section variable(s) unused in theorem `MMAnd.fC_eq_sum`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:142:8: warning: automatically included section variable(s) unused in theorem `MMAnd.fC_mkIn`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:145:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mkIn_add`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:149:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mkIn_zero`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:244:0: warning: automatically included section variable(s) unused in theorem `MMAnd.dirL_injective`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:267:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Xm_dirL`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:270:8: warning: automatically included section variable(s) unused in theorem `MMAnd.Ym_dirL`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:274:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_zero`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:293:43: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.single_apply, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MMAnd/Bil.lean:296:23: warning: This simp argument is unused:
+  Matrix.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hk']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MMAnd/Bil.lean:308:23: warning: This simp argument is unused:
+  Matrix.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hk']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MMAnd/Bil.lean:375:26: warning: This simp argument is unused:
+  Matrix.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fL_apply, fC, zero_add, Xm_add, Ym_add, Xm_dirL, Ym_dirL, Xm_mkIn, Ym_mkIn, Xm_zero, Ym_zero,
+    Matrix.mul_zero, pair_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MMAnd/Bil.lean:438:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_transpose`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Bil.lean:517:6: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+MMAnd/Bil.lean:523:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+== Dual
+MMAnd/Dual.lean:24:0: warning: automatically included section variable(s) unused in theorem `MMAnd.orthogonal_sup`:
+  [FiniteDimensional F2 E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F2 E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Dual.lean:92:12: warning: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Dual.lean:92:14: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Dual.lean:93:12: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Dual.lean:94:14: warning: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Dual.lean:96:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mem_colsIn`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Dual.lean:108:0: warning: automatically included section variable(s) unused in theorem `MMAnd.finrank_colsIn`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Dual.lean:113:0: warning: automatically included section variable(s) unused in theorem `MMAnd.colsIn_mono`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Dual.lean:120:4: warning: `if_true` has been deprecated: Use `ite_true` instead
+MMAnd/Dual.lean:117:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_colMat_left`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Dual.lean:122:0: warning: automatically included section variable(s) unused in theorem `MMAnd.colMat_mem_colsIn`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+== LemAB
+== Count
+MMAnd/Count.lean:28:49: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+MMAnd/Count.lean:53:0: warning: automatically included section variable(s) unused in theorem `MMAnd.mkIn_sub`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Count.lean:57:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_sub_right`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Count.lean:138:0: warning: automatically included section variable(s) unused in theorem `MMAnd.range_mulL`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Count.lean:189:44: warning: This simp argument is unused:
+  mem_mperp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mulL]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MMAnd/Count.lean:251:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+MMAnd/Count.lean:252:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+== Thm2
+MMAnd/Thm2.lean:143:5: warning: Variable name `hr1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT 0
+== Proj
+MMAnd/Proj.lean:26:12: warning: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Proj.lean:26:14: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Proj.lean:28:14: warning: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MMAnd/Proj.lean:35:0: warning: automatically included section variable(s) unused in theorem `MMAnd.tensorSpan_le`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Proj.lean:47:0: warning: automatically included section variable(s) unused in theorem `MMAnd.pair_vecMulVec`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MMAnd/Proj.lean:98:0: warning: automatically included section variable(s) unused in theorem `MMAnd.vecMul_rows`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+== Gauss
+== Axioms
+'MMAnd.floor_chain_col'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.floor_chain_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.floor_chain_col_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.floor_chain_row_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.projection_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.projection_lemma_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.projection_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.last_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.subst_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.sound_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.Reach.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.LK_trS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.L_MM_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.agree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.agree_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.zero_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.finrank_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.agree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.gbinom_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.card_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.eval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.finrank_rowAnn_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMAnd.lemmaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+MMAnd.theorem2 : ∀ (n : ℕ), 400 ≤ n → 2 * n ^ 2 + n / 100 + 1 ≤ MMAnd.L (MMAnd.MM n)
+'MMAnd.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

@@ -1,0 +1,23 @@
+verify.py: mode=default, processes=4
+CERT = certificate used by a proof; SANITY = small-instance sanity check, not a proof
+[PASS] CERT   lambda bounds: 3^100000 > 2^158496: True; 3^100000 < 2^158497: True; 2^19 < 3^12: True (0.0s)
+[PASS] CERT   Prop 11.1 numbers: C < 1/4+3/(4*41503/1e5) = 341503/166012 (exact equality: True); 1-2/C < 1-2*166012/341503 = 9479/341503 <= 9479/341503: True; 9479*36=341244<341503: True; 3/8<lambda<3/4: True (0.0s)
+[PASS] CERT   Lemma 7.1 64(n+1)^2 <= 2^n (n>=14): n=14: 14400 <= 16384; ratio step (n+2)^2 < 2(n+1)^2 <=> n^2 > 2; direct check n=14..2999 (0.0s)
+[PASS] CERT   Theorem 2 (2n^2+floor(n/100)+1, n>=400): exact per-n checks n=400..200000 (all q up to 3000, q=Q beyond): ok; polynomial argument for all real n>=400: ok; threshold 821*5/13=315.769 in (315,316): True; [remark, not used] closed form for 316..399: ok (5.0s)
+[PASS] CERT   Theorem 3 row e=1/1400 n0=1200: H=0.260449905 (exact ...), Delta=5.154e-03 (>0: True), 1-H-1/n0>0: True, fine-grid objective max 0.260449450 <= H: True (0.1s)
+[PASS] CERT   Theorem 3 row e=1/400 n0=2500: H=0.262156977 (exact 373736675193240356513/1425621702105750338000), Delta=2.997e-04 (>0: True), 1-H-1/n0>0: True, fine-grid objective max 0.262147516 <= H: True (0.1s)
+[PASS] CERT   Theorem 3 row e=1/300 n0=10000: H=0.261839022 (exact ...), Delta=9.554e-04 (>0: True), 1-H-1/n0>0: True, fine-grid objective max 0.261838394 <= H: True (0.1s)
+[PASS] CERT   Theorem 3 row e=1/280 n0=20000: H=0.262178907 (exact 223629934252032074213873/852966918405098131698000), Delta=1.891e-05 (>0: True), 1-H-1/n0>0: True, fine-grid objective max 0.262170005 <= H: True (0.1s)
+[PASS] CERT   Theorem 3 row e=1/270 n0=200000: H=0.262140367 (exact 171272328089712296084964233/653361136311174323432620500), Delta=8.791e-05 (>0: True), 1-H-1/n0>0: True, fine-grid objective max 0.262136423 <= H: True (0.1s)
+[PASS] CERT   Theorem 1 certificate C (e=1/128, n0=10^6): h=7815500/1e9, 1/N->1/1e9, 1/n->1000/1e9; tables (11 times x 3 iterations) 31.2s; computed H=274218433/1e9 (note: 274218433/1e9, equal: True) at x-interval K=15115; Delta(computed H)=243559373703/1297000000000000=1.8779e-04>0; Delta(note H)=243559373703/1297000000000000, matches note's Delta: True; envelope brute-force sample agrees: True (31.6s)
+[PASS] SANITY Lemma 3.4 Gaussian binomial / rank bounds: 2^{b(a-b)} <= [a;b]_2 <= 4*2^{b(a-b)} for a<=80: ok=True; prod(1-2^-j) >= 9/32: True; Pr[rank=s] <= 4*2^{-(n-s)^2} for n<=40: True; rank counts vs brute force n<=4: True; col space uniform given rank (n=3): True (2.6s)
+[PASS] SANITY Lemma 3.1 agreement >= (3/4)^s (random circuits, 4 inputs): AND = exactly 3 of {0,u,v,u+v+1}: True; 250 random XOR-AND circuits (s<=4 gates, <=2 outputs) brute-forced over all affine maps (0.0s)
+[PASS] SANITY Lemma 3.2 agr(F_K) = Pr[XY in K^perp] (brute force): 97 (shape, K) pairs over shapes 1x2x2, 2x1x2, 2x2x1, 1x3x2 (all K) and 2x2x2 (dim K <= 2, partial); max over all affine maps (4.7s)
+[PASS] SANITY Lemma 3.3 density identity (n=2 all D0, n=3 sampled D0): 220 subspaces D0, exact rationals (0.5s)
+[PASS] SANITY Lemma 3.5 (D),(E) counting bounds, n=2,3: (D): True, (E) Pr[XY=T] <= 16(n+1)2^{-N+(n-r)^2/4} for all T: True (0.5s)
+[PASS] SANITY Lemma 5.4 projection lemma (P*) on 2x2, 2x3, 3x2: 453675 (K,M,J) triples; counterexamples to the cautioned variants: J0->J: cex in 2x3 True, 3x2 True; rhs d'_J0: cex in 2x3 True, 3x2 True; no quotient a*j<=d'_J: cex in 2x3 True, 3x2 True (5.4s)
+[PASS] SANITY floor-chain lemma, exact chain by DP, 2x2: 66 nonzero subspaces (expected 66); chain >= gamma-1+ceil(d/gamma), alpha-1+ceil(d/alpha), symmetric form; proof construction verified move by move (0.0s)
+[PASS] SANITY floor-chain lemma, exact chain by DP, 2x3: 2824 nonzero subspaces (expected 2824); chain >= gamma-1+ceil(d/gamma), alpha-1+ceil(d/alpha), symmetric form; proof construction verified move by move (1.9s)
+[PASS] SANITY floor-chain lemma, exact chain by DP, 3x2: 2824 nonzero subspaces (expected 2824); chain >= gamma-1+ceil(d/gamma), alpha-1+ceil(d/alpha), symmetric form; proof construction verified move by move (1.9s)
+[PASS] SANITY floor-chain construction, F_2^{3x3} (both orientations): all 87893 subspaces of dim 1,2,7,8,9 + 40000 random of dim 3..6 (full run: --deep); no failure (17.8s)
+SUMMARY: 20/20 checks passed, total 72.1s

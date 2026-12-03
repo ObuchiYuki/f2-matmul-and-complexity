@@ -1,0 +1,752 @@
+\noindent The derivations were developed with AI assistance and checked by AI models of two different families.
+
+\setcounter{section}{-1}
+\section{Model, notation, results}
+
+\subsection{Model}
+
+An \emph{XOR--AND circuit} on inputs $x_1,\dots,x_m$ over $\F$ is a sequence of AND gates $g_1,\dots,g_s$. Each gate is $g_i=a_i\cdot b_i$, where $a_i$ and $b_i$ are affine functions over $\F$ of the inputs and of $g_1,\dots,g_{i-1}$. Each output is such an affine function as well. XOR gates and constants are free. Depth and the degree of intermediate results are unrestricted. A circuit computes a map $F\colon\F^m\to\F^r$ if it agrees with $F$ as a function on all $2^m$ inputs. $L(F)$ is the least number $s$ of AND gates over all circuits that compute $F$. A set of functions is read as the map whose outputs are those functions.
+
+\subsection{Matrix spaces}
+
+\begin{itemize}
+\item $\langle A,B\rangle:=\sum_{i,j}A_{ij}B_{ij}$ is the trace pairing on $\F^{a\times c}$. For a subspace $V$, $V^\perp$ is its orthogonal complement. We use $(V\cap V')^\perp=V^\perp+V'^\perp$ and $\dim(K\cap V^\perp)=\dim K-\dim V+\dim(K^\perp\cap V)$.
+\item The inner dimension $n$ is fixed. $X$ is an $a\times n$ matrix of variables and $Y$ is an $n\times c$ matrix of variables. For $C\in\F^{a\times c}$, put $f_C(X,Y):=\langle C,XY\rangle=\sum_{i,k,j}C_{ij}X_{ik}Y_{kj}$.
+\item For a subspace $K\subseteq\F^{a\times c}$, $F_K$ is the map whose outputs are the $f_C$ for $C$ in a basis of $K$. Put $L(K):=L(F_K)$. This does not depend on the basis, because XOR is free.
+\item $\MM_n$ is $n\times n$ matrix multiplication over $\F$, so $\MM_n=F_K$ with $a=c=n$ and $K=\F^{n\times n}$. We write $N:=n^2$.
+\item Row functionals are vectors $m\in\F^a$; they act by $C\mapsto m^TC$. Column functionals are vectors $\nu\in\F^c$; they act by $C\mapsto C\nu$.
+  \begin{itemize}
+  \item $m$ is \emph{dead} in $K$ if $m^TC=0$ for all $C\in K$, and \emph{alive} otherwise. The same holds for $\nu$ with $C\nu$. Dead row and column functionals form subspaces. $A_K$ and $B_K$ denote their dimensions, written $A$, $B$.
+  \item Passing to a subspace can only add dead functionals.
+  \end{itemize}
+\item For a space $M$ of row functionals, put $K[M]:=\{C\in K: m^TC=0\text{ for all }m\in M\}$. For a space $Q$ of column functionals, put $K\langle Q\rangle:=\{C\in K: CQ=0\}$.
+\item $M\otimes\F^c$ denotes the span of the matrices $mw^T$ ($m\in M$), that is, the matrices whose column space lies in $M$. $\F^a\otimes Q$ denotes the matrices whose row space lies in $Q$.
+  \begin{itemize}
+  \item Since $\langle C,mw^T\rangle=m^TCw$, we have $K[M]=K\cap(M\otimes\F^c)^\perp$ and $K\langle Q\rangle=K\cap(\F^a\otimes Q)^\perp$.
+  \end{itemize}
+\item Put $d_M:=\dim(K^\perp\cap(M\otimes\F^c))$ and $d'_Q:=\dim(K^\perp\cap(\F^a\otimes Q))$. The space $K$ is always clear from context.
+\item Square case: let $a=c=n$, $\codim K=t$ and $\dim M=s$. Then
+\[
+\dim K[M]=n(n-s)-t+d_M,
+\]
+and the row-evaluation map $C\mapsto(m\mapsto m^TC)$ on $K$ has kernel $K[M]$ and image of dimension $ns-d_M$. Columns are symmetric.
+\item The \emph{weight} of a row functional $m$ in $K$ is $\dim(m^TK)=\dim K-\dim K[\langle m\rangle]$. The weight of a column functional $\nu$ is $\dim(K\nu)$. A functional is alive exactly when its weight is positive. Passing to a subspace of codimension $c$ lowers each weight by at most $c$.
+\item $\lambda:=\log_2(4/3)$. Logarithms are to base $2$.
+\end{itemize}
+
+\subsection{Results}
+
+\begin{theorem}{1}[headline]
+For every integer $n\ge10^6$, $L(\MM_n)>(2+1/128)\cdot n^2=(257/128)\cdot n^2$.
+\end{theorem}
+
+\begin{theorem}{2}[explicit linear excess]
+For every integer $n\ge400$, $L(\MM_n)\ge2n^2+\lfloor n/100\rfloor+1$.
+\end{theorem}
+
+\begin{theorem}{3}[moderate thresholds]
+$L(\MM_n)>(2+1/1400)n^2$ for $n\ge1{,}200$. $L(\MM_n)>(2+1/400)n^2$ for $n\ge2{,}500$. $L(\MM_n)>(2+1/300)n^2$ for $n\ge10{,}000$. $L(\MM_n)>(2+1/280)n^2$ for $n\ge20{,}000$. $L(\MM_n)>(2+1/270)n^2$ for $n\ge200{,}000$.
+\end{theorem}
+
+\paragraph{Baseline.} The quadratic forms $f_C$ ($C\ne0$) are linearly independent modulo affine functions, so $L(\MM_n)\ge n^2$. The lemmas of Sections~1--2 already give more: Lemma~2.1 applied to $K=\F^{n\times n}$ ($d=n^2$, $\gamma=n$) gives $L(\MM_n)\ge n\cdot\chainop(K)\ge n(2n-1)=2n^2-n$, essentially the number $m=2n^2$ of inputs. Theorems~1--3 are to be read against this baseline $2n^2-n$. Theorem~1 gives $L(\MM_n)>(257/256)\cdot m$.
+
+\paragraph{Restricted models.} In bilinear and in quadratic circuits (every product gate multiplies two linear forms of the inputs), stronger bounds are known for $n\times n$ matrix multiplication over $\mathrm{GF}(2)$: $2.5n^2-O(n\log n)$ (Bshouty~\cite{Bshouty}) and $3n^2-o(n^2)$ (Shpilka~\cite{Shpilka}); Bläser~\cite{Blaser} proved $5/2\cdot n^2-3n$ for bilinear and algebraic multiplicative complexity over arbitrary fields. These bounds do not reach general XOR--AND circuits over $\F$. In the general model an AND gate may multiply intermediate results of any degree. Strassen's reduction~\cite{Strassen} of general circuits for quadratic maps to quadratic ones is not known to apply over $\F$, and over $\F$ the quadratic optimum can fail: explicit quadratic maps with multiplicative complexity smaller than their quadratic-circuit complexity are recorded in a public note (repository \texttt{quadratic-mc-gap}~\cite{QMCGap}, an example with $6<7$).
+
+\paragraph{Explicit functions.} For other explicit multi-output functions with $m$ inputs, multiplicative complexity at least $2m-3$ is known (Boyar--Find~\cite{BoyarFind}, Theorem~5). Measured against the number of inputs, Theorem~1 (about $1.004\cdot m$) is therefore not a record ratio. The interest of the results is that they concern matrix multiplication in the general model.
+
+\paragraph{Related work.} Lower bounds of order $2n^2$ and above for $n\times n$ matrix multiplication over $\mathrm{GF}(2)$ are known in restricted models:
+\begin{itemize}
+\item Brockett--Dobkin's~\cite{BrockettDobkin} $2n^2-1$ for bilinear circuits;
+\item Lafon--Winograd's~\cite{LafonWinograd} $2n^2-1$ for quadratic circuits;
+\item Bshouty's~\cite{Bshouty} $2.5n^2-O(n\log n)$ and Shpilka's~\cite{Shpilka} $3n^2-o(n^2)$, for bilinear and quadratic circuits over $\mathrm{GF}(2)$;
+\item Bläser's~\cite{Blaser} $5/2\cdot n^2-3n$ for bilinear and algebraic multiplicative complexity over arbitrary fields.
+\end{itemize}
+These models compute formal polynomials with products of linear forms. Over finite fields, Strassen's reduction~\cite{Strassen} from general straight-line programs to quadratic ones is not known to apply. Boyar and Find~\cite[Sec.~4]{BoyarFind} record as open whether quadratic circuits are optimal for multi-output quadratic Boolean functions over $\F$; Mirwald and Schnorr~\cite{MirwaldSchnorr} settled the one- and two-output cases. For the Boolean XOR--AND model, the exact value $7$ for the $2\times2$ product appears in a 2026 unrefereed, AI-produced note (Tulsyan~\cite{Tulsyan}). Exact values for small polynomial products appear in Morse~\cite{Morse} and Alhodali--Morse~\cite{AlhodaliMorse}. For explicit multi-output functions in the general model, the best bound relative to the number of inputs $N$ that we found is $2N-3$ (Boyar--Find~\cite{BoyarFind}, Theorem~5); Häner~\cite{Haner} shows it is tight. In our search (arXiv, ECCC via web search, Zenodo, DBLP-style web search, and the citation lists of Boyar--Find, Mirwald--Schnorr, Shpilka and Bshouty, as of 2026-12-03) we found no published lower bound on the number of AND gates for $n\times n$ matrix multiplication over $\mathrm{GF}(2)$ in the unrestricted XOR--AND model, for general $n$, beyond the dimension bound $n^2$. We also found none of the form $(2+c)n^2$. We do not claim the search was exhaustive, and no priority is claimed.
+
+Spiizer~\cite{Spiizer} studies partial homogenization of arithmetic circuits for quadratic maps over fields, with formal-polynomial semantics. As far as we read it, it does not treat Boolean evaluation over $\F$ ($x^2=x$) or general XOR--AND circuits, and it does not transfer Shpilka's bound to the model of this note.
+
+All three theorems keep the exponent $2$: they improve only the constant, or a lower-order term, in front of $n^2$. Section~11 lists every qualification.
+
+\section{Circuit lemmas}
+
+\begin{lemma}{1.1}[restriction to a subspace]
+If $K'\subseteq K$, then $L(K')\le L(K)$.
+\end{lemma}
+\begin{proof}
+Each output of $F_{K'}$ is an $\F$-linear combination of outputs of $F_K$, so it is a free XOR of them.
+\end{proof}
+
+\begin{lemma}{1.2}[last gate]
+Let $n\ge1$ and $K\ne0$. Then $K$ has a hyperplane $H$ with $L(K)\ge1+L(H)$.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item For $C\ne0$, the polynomial $f_C$ is multilinear and has the monomial $X_{ik}Y_{kj}$ with coefficient $C_{ij}$. So it has degree $2$. Multilinear representations of functions on the cube are unique, so $f_C$ is not affine. Hence $L(K)\ge1$.
+\item Take an optimal circuit and let $g$ be its last AND gate. No other gate uses $g$. Each output $f_{C_i}$ ($C_i$ a basis of $K$) is $\varepsilon_ig+\varphi_i$, where $\varphi_i$ is computed by the other $s-1$ gates. The map $C=\sum c_iC_i\mapsto\sum c_i\varepsilon_i$ is a linear functional $\varepsilon$ on $K$.
+\item Let $H$ be $\ker\varepsilon$ if $\varepsilon\ne0$, and any hyperplane otherwise. Every $f_C$ with $C\in H$ equals $\sum c_i\varphi_i$, which is computed without $g$. So $L(H)\le L(K)-1$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{1.3}[substitution]
+Split the inputs as $(v_1,\dots,v_m;y)$. Let $\mathcal F$ be a finite set of functions of $y$ alone. For $q=1,\dots,r$, let $g_q=\sum_iv_i\ell_{q,i}(y)+\psi_q(y)$, where the $\ell_{q,i}$ are affine in $y$ and the $\psi_q$ are arbitrary functions of $y$. Suppose the vectors $\ell_i:=(\ell_{1,i},\dots,\ell_{r,i})$ \textup($i=1,\dots,m$\textup) are linearly independent modulo constant vectors: no nontrivial combination $\sum\lambda_i\ell_i$ is a constant vector. Then
+\[
+L(\mathcal F\cup\{g_1,\dots,g_r\})\ge L(\mathcal F)+m.
+\]
+\end{lemma}
+\begin{proof}
+Induction on $m$; the case $m=0$ is clear. Let $m\ge1$ and take an optimal circuit.
+\begin{enumerate}
+\item Some AND gate has an input whose expression contains a $v$-variable. Otherwise every AND gate computes a function of $y$ alone. Then each $g_q$ has the form $\sum_i\beta_{q,i}v_i+(\text{function of }y)$ with constant $\beta$. Comparing $g(v+e_i,y)-g(v,y)$ gives $\ell_{q,i}\equiv\beta_{q,i}$, so $\ell_1$ is a constant vector. This contradicts independence.
+\item Let $G$ be the first such gate in topological order. Its input is $a=\sum_i\alpha_iv_i+\kappa(y)$ with $\alpha\ne0$. Here $\kappa$ is computed from the inputs $y$ and from earlier gates, which are functions of $y$ by the choice of $G$.
+\item Pick $i_0$ with $\alpha_{i_0}=1$ and fix $v_{i_0}:=\sum_{i\ne i_0}\alpha_iv_i+\kappa(y)$. This makes $a\equiv0$, so $G$ computes $0$ and can be removed. The result is a circuit on $(v',y)$ with one AND gate fewer.
+\item The functions in $\mathcal F$ are unchanged. Each $g_q$ becomes $\sum_{i\ne i_0}v_i(\ell_{q,i}+\alpha_i\ell_{q,i_0})+\psi'_q(y)$, with $\psi'_q=\kappa\ell_{q,i_0}+\psi_q$.
+\item The new vectors $\ell_i+\alpha_i\ell_{i_0}$ ($i\ne i_0$) are independent modulo constants. A relation $\sum\lambda_i(\ell_i+\alpha_i\ell_{i_0})=\mathrm{const}$ would be a nontrivial relation among the old vectors.
+\item By induction, $L(\mathcal F\cup\{g\})-1\ge L(\mathcal F)+m-1$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{definition}[moves]
+Let $K\subseteq\F^{a\times c}$ and let the inner dimension be $n$.
+\begin{itemize}
+\item Move $P(M,Q)$: $M$ is a $p$-dimensional space of row functionals and $Q$ is a $q$-dimensional space of column functionals, with $p+q\ge1$.
+  \begin{itemize}
+  \item Put $K^0:=\{C\in K: m^TC\nu=0\text{ for all }m\in M,\ \nu\in Q\}$.
+  \item The move is \emph{valid} if every nonzero $m\in M$ is alive in $K^0$ and every nonzero $\nu\in Q$ is alive in $K^0$.
+  \item Its \emph{destination} is $K_{M,Q}:=\{C\in K: M^TC=0,\ CQ=0\}$.
+  \item It drops $p+q$ directions.
+  \item If $Q=0$ or $M=0$, then $K^0=K$, so validity says that $M$ (or $Q$) meets the dead space of $K$ only in $0$.
+  \end{itemize}
+\item Move $F$: pass to any subspace; it drops no directions.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}{1.4}[soundness of $P$]
+If $P(M,Q)$ is valid, then $L(K)\ge n(p+q)+L(K_{M,Q})$.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item Change bases of $\F^a$ and $\F^c$ so that $M$ reads rows $1..p$ and $Q$ reads columns $1..q$. This changes $X$ and $Y$ by invertible linear maps, which are free. Now $K^0=\{C\in K: C_{ij}=0\text{ for }i\le p,\ j\le q\}$, and $K_{M,Q}\subseteq K^0$ consists of the $C\in K$ that vanish on rows $\le p$ and columns $\le q$.
+\item Let the $v$-variables be $X_{ik}$ ($i\le p$) and $Y_{kj}$ ($j\le q$), $n(p+q)$ in all. Let $y$ be the rest. For $C\in K^0$,
+\[
+f_C=\sum_{i\le p,k}X_{ik}\Bigl(\sum_{j>q}C_{ij}Y_{kj}\Bigr)+\sum_{j\le q,k}Y_{kj}\Bigl(\sum_{i>p}C_{ij}X_{ik}\Bigr)+(\text{terms in }y\text{ only}).
+\]
+There is no product of two $v$-variables because $C_{ij}=0$ for $i\le p$, $j\le q$. For $C\in K_{M,Q}$, $f_C$ is a function of $y$.
+\item Apply Lemma~1.3 with $\mathcal F=F_{K_{M,Q}}$ and $g_q=f_{C_q}$, where the $C_q$ form a basis of a complement of $K_{M,Q}$ in $K^0$. The $X$-coefficients are homogeneous linear forms in $Y$ and the $Y$-coefficients are homogeneous linear forms in $X$. So a relation modulo constants splits into an $X$-part and a $Y$-part, each equal to $0$.
+\item The $X$-part of a relation with coefficients $\lambda_{ik}$ is zero iff, for every $k$, the functional $m_k:=\sum_i\lambda_{ik}e_i\in M$ satisfies $m_k^TC=0$ on the columns $j>q$ for all $C$ in the complement. On the columns $j\le q$ this holds automatically in $K^0$. On $K_{M,Q}$ it holds automatically. So $m_k^TC=0$ for all $C\in K^0$, and validity forces $m_k=0$. The $Y$-part is symmetric.
+\item So $L(K)\ge L(F_{K^0})\ge L(K_{M,Q})+n(p+q)$, using Lemma~1.1 for the first step. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{1.5}[transposition]
+For square $K$, $L(K^T)=L(K)$, where $K^T:=\{C^T: C\in K\}$.
+\end{lemma}
+\begin{proof}
+$f_{C^T}(X,Y)=\langle C^T,XY\rangle=\langle C,Y^TX^T\rangle=f_C(Y^T,X^T)$. Renaming inputs is free.
+\end{proof}
+
+Transposition maps moves to moves (rows $\leftrightarrow$ columns) and dead rows to dead columns. Every statement below therefore has a transposed form, with the same proof.
+
+\section{Chains and the floor-chain lemma}
+
+\begin{definition}
+$\chainop(K)$ is the largest total number of directions dropped by a finite sequence of valid moves $P$ and moves $F$ starting at $K$. Each move is applied to the destination of the previous one.
+\end{definition}
+
+By Lemmas~1.1 and~1.4, for every such sequence ending at $K'$, $L(K)\ge n\cdot(\text{directions dropped})+L(K')$. In particular $L(K)\ge n\cdot\chainop(K)$.
+
+For a nonzero $W\subseteq\F^{a\times c}$, let $\gamma(W)$ be the number of alive column directions: $c$ minus the dimension of $\{\nu: W\nu=0\}$. Equivalently, $\gamma(W)$ is the dimension of the span of all rows of all $C\in W$. Define $\alpha(W)$ symmetrically.
+
+\begin{lemma}{2.1}[floor-chain lemma, fixed column orientation]
+For all $a,c\ge1$ and every nonzero subspace $W\subseteq\F^{a\times c}$, with $d:=\dim W$ and $\gamma:=\gamma(W)$,
+\[
+\chainop(W)\ge\gamma-1+\lceil d/\gamma\rceil.
+\]
+The transposed form also holds: $\chainop(W)\ge\alpha-1+\lceil d/\alpha\rceil$ with $\alpha:=\alpha(W)$.
+\end{lemma}
+\begin{proof}
+Strong induction on $d$.
+\begin{enumerate}
+\item Let $J:=\{\nu: W\nu=0\}$. Choose a complement $R$ of $J$ in $\F^c$, so $\dim R=\gamma$. Every nonzero element of $R$ is alive in $W$ and in every subspace whose column kernel is $J$. Put $k:=\lceil d/\gamma\rceil$.
+\item Case $k=1$. Then $P(0,R)$ is valid ($K^0=W$). Its destination is $\{C\in W: CR=0\}=0$, because $C$ already vanishes on $J$. So $\chainop(W)\ge\gamma=\gamma-1+k$.
+\item Now let $k\ge2$, so $d>\gamma$. Pick a row functional $m$ alive in $W$. Put $W':=W[\langle m\rangle]$ and $u:=\dim(m^TW)$, so $1\le u\le\gamma<d$ and $\dim W'=d-u>0$.
+\item Let $J':=\{\nu\in R: C\nu=0\text{ for all }C\in W'\}$, with $b:=\dim J'$. Then $\gamma(W')=\gamma-b=:\gamma'>0$.
+\item Case $u\le b$.
+  \begin{itemize}
+  \item $P(0,J')$ is valid on $W$ and its destination contains $W'$.
+  \item Then $F$ to $W'$. By induction, $\chainop(W')\ge\gamma'-1+\lceil(d-u)/\gamma'\rceil$.
+  \item Since $d>(k-1)\gamma$, we get $d-u>(k-1)\gamma-b\ge(k-1)(\gamma-b)=(k-1)\gamma'$, using $k-1\ge1$. So $\lceil(d-u)/\gamma'\rceil\ge k$.
+  \item Total: $b+\gamma'-1+k=\gamma-1+k$.
+  \end{itemize}
+\item Case $u>b$.
+  \begin{itemize}
+  \item Put $Z:=\{C\in W: m^TC\nu=0\text{ for all }\nu\in J'\}$. Then $m^TZ=(m^TW)\cap J'^\perp$ has dimension $\ge u-b>0$, so $m$ is alive in $Z$.
+  \item Let $D:=\{\nu\in J': C\nu=0\text{ for all }C\in Z\}$ and write $J'=D\oplus J''$.
+  \item First play $P(0,D)$, skipped if $D=0$. It is valid on $W$ because $D\subseteq J'\subseteq R$. Its destination $W_1$ contains $Z$ and $W'$.
+  \item Then play $P(\langle m\rangle,J'')$ on $W_1$. Its $K^0$ contains $Z$, because $Z\subseteq W_1$ and $Z$ kills $m$ against $J'\supseteq J''$. The functional $m$ is alive in $Z$. Each nonzero $\varepsilon\in J''$ lies outside $D$, hence is alive in $Z$. So the move is valid. Its destination contains $W'$.
+  \item Then $F$ to $W'$. These moves drop $b+1$ directions.
+  \item Since $d-u>(k-1)\gamma-\gamma\ge(k-2)\gamma'$, we get $\lceil(d-u)/\gamma'\rceil\ge k-1$. So $\chainop(W')\ge\gamma'+k-2$.
+  \item Total: $b+1+\gamma-b+k-2=\gamma-1+k$.
+  \end{itemize}
+\end{enumerate}
+The transposed form is the same argument with rows and columns exchanged.
+\end{proof}
+
+\begin{remark}[equivalent symmetric form]
+Put $j:=\alpha\gamma-d\ge0$ (note $d\le\alpha\gamma$). Applying the lemma in the orientation of $\bar c:=\max(\alpha,\gamma)$ gives $\chainop(W)\ge\alpha+\gamma-1-\lfloor j/\bar c\rfloor$. This form implies both fixed-orientation forms: for instance $\lceil d/\gamma\rceil=\alpha-\lfloor j/\gamma\rfloor\le\alpha-\lfloor j/\bar c\rfloor$, because $\gamma\le\bar c$.
+\end{remark}
+
+What matters below is that the lemma may be applied in the column orientation even when $\gamma$ is smaller than the number of alive rows.
+
+\section{Agreement density}
+
+For $F\colon\F^m\to\F^r$, let $\agr(F)$ be the largest fraction of inputs on which $F$ agrees with an affine map $\F^m\to\F^r$, in all coordinates at once.
+
+\begin{lemma}{3.1}[agreement bound]
+If an XOR--AND circuit with $s$ AND gates computes $F$, then $\agr(F)\ge(3/4)^s$. Hence $L(F)\ge\log_{4/3}(1/\agr(F))=\log(1/\agr(F))/\lambda$.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item For bits $u,v$, the product $uv$ equals exactly three of the four affine functions $0$, $u$, $v$, $u+v+1$. Check the four points $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$.
+\item Independently for each gate $g_i=a_ib_i$, choose one of the four replacements uniformly. Substitute it, in topological order, with $a_i$ and $b_i$ evaluated in the modified circuit. The result is an affine circuit $A$.
+\item Fix an input $x$. If the first $i-1$ replacements are correct at $x$, then $a_i$ and $b_i$ are evaluated correctly at $x$, and the $i$-th replacement is correct with probability $3/4$, independently of the earlier choices. So all $s$ replacements are correct at $x$ with probability $(3/4)^s$, and then $A(x)=F(x)$.
+\item Averaging over $x$, some choice of replacements agrees with $F$ on at least a $(3/4)^s$ fraction of inputs. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{3.2}[bilinear agreement]
+$\agr(F_K)=\Pr_{X,Y}[F_K(X,Y)=0]=\Pr[XY\in K^\perp]$, with $X,Y$ uniform.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item For an affine map $A$, $\Pr[F_K=A]=2^{-k}\sum_{C\in K}\mathbb E[(-1)^{f_C+A_C}]$, where $k=\dim K$ and $A_C$ is the affine function paired with $C$.
+\item Write $A_C=\ell(X)+\ell'(Y)+c_0$. Average over $Y$ first. $\mathbb E[(-1)^{f_C+A_C}]=\pm\mathbb E_X[(-1)^{\ell(X)}\mathbf 1\{Y\mapsto f_C(X,Y)+\ell'(Y)\text{ is constant}\}]$.
+\item The set of $X$ where the linear form $Y\mapsto f_C(X,Y)$ equals $\ell'$ is empty or a coset of the subspace where it equals $0$. So each term is at most $\Pr_X[f_C(X,\cdot)\equiv0]$ in absolute value.
+\item For $A=0$, every term equals that value, which is nonnegative. Hence $A=0$ maximizes the sum.
+\item Finally $F_K=0$ iff $\langle C,XY\rangle=0$ for all $C\in K$, that is, iff $XY\in K^\perp$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{3.3}[density identity]
+Let $D_0:=K^\perp\subseteq\F^{n\times n}$. Then
+\[
+\agr(F_K)=\sum_R\Pr[\col(X)=R]\cdot2^{d_R-n\cdot\dim R},
+\]
+where $R$ ranges over subspaces of $\F^n$ and $d_R=\dim(D_0\cap(R\otimes\F^n))$.
+\end{lemma}
+\begin{proof}
+Given $\col(X)=R$, the map $Y\mapsto XY$ is a linear surjection onto $R\otimes\F^n$. So $XY$ is uniform on $R\otimes\F^n$, and $\Pr[XY\in D_0\mid X]=2^{d_R-n\cdot\dim R}$. Apply Lemma~3.2.
+\end{proof}
+
+\begin{lemma}{3.4}[Gaussian binomials and rank]
+For $0\le b\le a$,
+\[
+2^{b(a-b)}\le\gb ab\le4\cdot2^{b(a-b)}.
+\]
+For uniform $X\in\F^{n\times n}$, $\Pr[\rank X=s]\le4\cdot2^{-(n-s)^2}$. Given $\rank X=s$, $\col(X)$ is uniform among $s$-dimensional subspaces.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item $\gb ab=\prod_{i<b}(2^{a-i}-1)/(2^{b-i}-1)$. Each factor lies between $2^{a-b}$ and $2^{a-b}/(1-2^{-(b-i)})$.
+\item $\prod_{j\ge1}(1-2^{-j})\ge(1/2)(3/4)(1-\sum_{j\ge3}2^{-j})=9/32>1/4$.
+\item The number of matrices of rank $s$ is at most $\gb ns\cdot2^{ns}$, because the columns lie in the column space. So $\Pr\le4\cdot2^{s(n-s)+ns-n^2}=4\cdot2^{-(n-s)^2}$.
+\item Uniformity of the column space follows from invariance under $\mathrm{GL}_n(\F)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{3.5}[counting by rank]
+Let $D_0\subseteq\F^{n\times n}$ be a subspace and let $a_r$ be the number of its elements of rank $r$.
+\begin{itemize}
+\item[\textup{(D)}] For $r\le s\le n$: $a_r\le(\gb nr/\gb sr)\cdot\max_{\dim M=s}2^{d_M}\le4\cdot2^{r(n-s)}\cdot\max_{\dim M=s}2^{d_M}$. Here $d_M=\dim(D_0\cap(M\otimes\F^n))$. Also $a_r\le|D_0|$.
+\item[\textup{(E)}] For $T$ of rank $r$ and uniform $X,Y$: $\Pr[XY=T]\le16(n+1)\cdot2^{-N+(n-r)^2/4}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}[Proof of \textup{(D)}]
+\begin{enumerate}
+\item Let $R$ be a uniform $s$-dimensional subspace. Counting pairs $A\subseteq B$ with $\dim A=r$ and $\dim B=s$ gives, for a fixed $r$-dimensional $A$, $\Pr[A\subseteq R]=\gb{n-r}{s-r}/\gb ns=\gb sr/\gb nr\ge2^{r(s-r)}/(4\cdot2^{r(n-r)})=2^{-r(n-s)}/4$.
+\item So $\mathbb E[\#\{T\in D_0:\rank T=r,\ \col T\subseteq R\}]=a_r\cdot\Pr[\col T\subseteq R]$, and this is at least $a_r2^{-r(n-s)}/4$.
+\item But for every $R$ this number is at most $|D_0\cap(R\otimes\F^n)|\le\max2^{d_M}$. \qedhere
+\end{enumerate}
+\end{proof}
+\begin{proof}[Proof of \textup{(E)}]
+\begin{enumerate}
+\item Condition on $q=\rank X$ and use Lemmas~3.3 and~3.4. $\Pr[XY=T\mid\col X=R]=2^{-nq}$ if $\col T\subseteq R$, and $0$ otherwise.
+\item $\Pr[\col T\subseteq\col X\mid\rank X=q]=\gb qr/\gb nr\le4\cdot2^{-r(n-q)}$ for $q\ge r$.
+\item So $\Pr[XY=T]\le\sum_{q=r}^n16\cdot2^{-(n-q)^2-r(n-q)-nq}$. With $p:=n-q$ the exponent is $-N+p(n-r-p)\le-N+(n-r)^2/4$.
+\item There are at most $n+1$ terms. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{The descending sequence and its accumulated gain}
+
+From here on, $a=c=n$.
+
+\begin{lemma}{4.1}[descending sequence]
+There is a chain $\F^{n\times n}=K_0\supset K_1\supset\dots\supset K_{N-1}$ with the following properties.
+\begin{itemize}
+\item $\codim K_i=i$.
+\item Let $a_i$ and $b_i$ be the increases in dimension of the dead row space and of the dead column space from $K_i$ to $K_{i+1}$. Then
+\[
+L(K_i)\ge\max(1,n\cdot\max(a_i,b_i))+L(K_{i+1}).
+\]
+\item For $t<N$, put $G_t:=\sum_{i<t}\max(1,n\cdot\max(a_i,b_i))$, and let $A_t$, $B_t$ be the dimensions of the dead row and column spaces of $K_t$. Then
+\[
+L(\MM_n)\ge G_t+L(K_t),\quad G_t\ge t,\quad G_t\ge t+n\cdot A_t-2n,\quad G_t\ge t+n\cdot B_t-2n.
+\]
+\item The chain of transposes $K_i^T$ has the same properties, with the same $G_t$ and with $A$ and $B$ exchanged.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item Choose $K_{i+1}$ by Lemma~1.2 applied to an optimal circuit for $F_{K_i}$. Then $L(K_i)\ge1+L(K_{i+1})$.
+\item Suppose $a_i\ge b_i$ and $a_i>0$. Let $U$ be a complement, inside the dead row space of $K_{i+1}$, of the dead row space of $K_i$, so $\dim U=a_i$. Every nonzero element of $U$ is alive in $K_i$, so $P(U,0)$ is valid on $K_i$.
+\item Its destination $K_i[U]$ contains $K_{i+1}$, because $U$ is dead there. It differs from $K_i$, because $U$ is alive in $K_i$. Since $K_{i+1}$ is a hyperplane, $K_i[U]=K_{i+1}$. Lemma~1.4 gives $L(K_i)\ge n\cdot a_i+L(K_{i+1})$. Columns are symmetric.
+\item Telescoping gives $L(\MM_n)\ge G_t+L(K_t)$. Each term is at least $1$, so $G_t\ge t$.
+\item Let $S$ be the set of steps with $\max(a_i,b_i)\ge1$. Then $G_t\ge(t-|S|)+n\cdot\sum_{i\in S}a_i=t-|S|+n\cdot A_t$, because the full space has no dead rows. Also $|S|\le\sum(a_i+b_i)=A_t+B_t\le2n$.
+\item For the transposes, use Lemma~1.5: $L(K_i^T)=L(K_i)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+The two bounds $G_t\ge t+nA_t-2n$ and $G_t\ge t+nB_t-2n$ are used separately, never added. The one chain of Lemma~4.1 is fixed once and for all. Every later statement about ``time $t$'' refers to $K_t$ of this chain.
+
+\section{Block inequalities under a budget}
+
+\paragraph{Standing assumption (budget).} $L(\MM_n)\le2N+\sigma$ for a real $\sigma\ge0$. Put $\eta:=\sigma/n+3$.
+
+Fix $t<N$, put $K:=K_t$, and fix a space $M$ of row functionals with $s:=\dim M$. Define:
+\begin{itemize}
+\item $d:=d_M$ and $u:=n-s-t/n$;
+\item when $u>0$, $W:=K[M]$, so that $\dim W=nu+d>0$;
+\item $J:=\{\nu: W\nu=0\}$, with $b:=\dim J<n$;
+\item $Z:=\{C\in K: m^TC\nu=0\text{ for all }m\in M,\ \nu\in J\}=K\cap(M\otimes J)^\perp$;
+\item $M_0:=\{m\in M: m^TZ=0\}$, with $v:=\dim M_0$;
+\item $J_0:=\{\nu\in J: Z\nu=0\}$, with $j:=\dim J_0$.
+\end{itemize}
+Since $W\subseteq Z\subseteq K$, every dead row of $K$ that lies in $M$ lies in $M_0$. Every dead column of $K$ lies in $J$ (it is dead in $W$), and therefore in $J_0$.
+
+\begin{lemma}{5.1}[evaluation count]
+$v(n-b)\le d$.
+\end{lemma}
+\begin{proof}
+Count the image of the row evaluation on $Z$, which has kernel $W$.
+\begin{itemize}
+\item Lower bound: $Z$ is cut out of $K$ by at most $sb$ linear conditions, so the image has dimension at least $(ns-d)-sb$.
+\item Upper bound: for $C\in Z$, the map $m\mapsto m^TC$ vanishes on $M_0$ and takes values in $J^\perp$ (dimension $n-b$). So the image has dimension at most $(s-v)(n-b)$.
+\item Comparing, $ns-d-sb\le(s-v)(n-b)$, which rearranges to $v(n-b)\le d$. \qedhere
+\end{itemize}
+\end{proof}
+
+Lemma~5.1 uses neither the budget nor the chain: it holds for every subspace $K\subseteq\F^{n\times n}$ and every $M$, with $J$ the column kernel of $K[M]$. Lemma~10.1 uses it in this form.
+
+\begin{lemma}{5.2}[two-step chains]
+Assume $u>0$. Then
+\[
+\chainop(K)\ge(s+b-v-B_K)+\chainop(W)\quad\text{and}\quad\chainop(K)\ge(s+b-j-A_K)+\chainop(W).
+\]
+\end{lemma}
+\begin{proof}
+In both chains, $Z$ is the witness for the second move.
+
+\emph{First chain.}
+\begin{enumerate}
+\item Let $J_0'$ be a complement of the dead column space of $K$ inside $J_0$. $P(0,J_0')$ is valid on $K$ and drops $j-B_K$ directions. Its destination $K_1$ contains $Z$ ($Z$ kills $J_0$) and $W$.
+\item Write $M=M_0\oplus M_1$ and $J=J_0\oplus J_1$. On $K_1$, play $P(M_1,J_1)$. Its $K^0$ contains $Z$. Nonzero elements of $M_1$ are outside $M_0$, hence alive in $Z$. Nonzero elements of $J_1$ are outside $J_0$, hence alive in $Z$. So the move is valid. It drops $(s-v)+(b-j)$ directions, and its destination contains $W$.
+\item Then $F$ to $W$. Total: $s+b-v-B_K$.
+\end{enumerate}
+
+\emph{Second chain.}
+\begin{enumerate}
+\item Let $M_0'$ be a complement of $(M_0\cap\text{dead rows of }K)$ in $M_0$. $P(M_0',0)$ is valid on $K$ and drops at least $v-A_K$ directions. Its destination contains $Z$ and $W$.
+\item Then $P(M_1,J_1)$ as before.
+\item Then $F$ to $W$. Total at least $s+b-j-A_K$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{5.3}[block inequalities]
+Under the budget, for every $M$ with $u>0$:
+\begin{align*}
+&\text{(A1)}\quad bu\le n\eta,\\
+&\text{(A2)}\quad d\le b(n-u-b)+(n-b)\eta\le n^2\eta/u,\\
+&\text{(B)}\quad\ \ d+bu\le(n-b)(j+\eta).
+\end{align*}
+The transposed statements hold for column spaces $Q$ at the same time $t$, with $d'_Q$ in place of $d_M$.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item Lemma~2.1, column orientation, applies to $W$ with $\gamma(W)=n-b$ ($J$ is exactly the column kernel of $W$). It gives $n\cdot\chainop(W)\ge n(n-b-1)+n(nu+d)/(n-b)$.
+\item Combine Lemma~4.1 with chains: $L(\MM_n)\ge G_t+n\cdot(\text{directions dropped})+n\cdot\chainop(W)$. Also use $t+ns=n^2-nu$.
+\item First chain of Lemma~5.2 together with $G_t\ge t+nB_K-2n$: $2N+\sigma\ge n^2-nu-3n-nv+n^2+n(nu+d)/(n-b)$. Hence $nu+d\le(n-b)(u+v+\eta)$, that is, $d+bu\le(n-b)(v+\eta)$. With Lemma~5.1 this gives $bu\le(n-b)\eta\le n\eta$, which is (A1).
+\item Second chain of Lemma~5.2 together with $G_t\ge t+nA_K-2n$ gives (B) in the same way.
+\item For (A2), play $P(M'',0)$, where $M''$ is a complement of $M\cap(\text{dead rows of }K)$ in $M$. It is valid on $K$ and drops at least $s-A_K$ directions. Its destination is $K[M'']=W$, because the remaining part of $M$ is dead in $K$ anyway. Then use $G_t\ge t+nA_K-2n$: $nu+d\le(n-b)(u+b+\eta)$, that is, $d\le b(n-u-b)+(n-b)\eta$.
+\item The last bound in (A2) follows from $b\le n\eta/u$ (by (A1)) and $0\le n-u$: $b(n-u-b)+(n-b)\eta\le b(n-u)+n\eta\le(n\eta/u)(n-u)+n\eta=n^2\eta/u$.
+\item Transposition: apply the same argument to the chain $K_i^T$ (Lemma~4.1). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}{5.4}[projection lemma; budget not used]
+Let $K\subseteq\F^{a\times c}$ be any subspace. Let $M$ be an $s$-dimensional space of row functionals, $J$ any space of column functionals, $Z:=K\cap(M\otimes J)^\perp$, and $J_0:=\{\nu\in J: Z\nu=0\}$ with $j:=\dim J_0$. Then
+\[
+\dim(K^\perp\cap(\F^a\otimes J))\ge(a-s)\cdot j+\dim(K^\perp\cap(M\otimes J)).
+\]
+In particular \textup{(P$\star$)}: $(n-s)\cdot j\le d'_J$ in the square case.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item $Z^\perp=K^\perp+M\otimes J$. Each $\nu\in J_0$ is killed by $Z$, so $\F^a\otimes J_0\subseteq Z^\perp$.
+\item Write $T\in\F^a\otimes J_0$ as $T=D+U$ with $D\in K^\perp$ and $U\in M\otimes J$. Then $D=T-U\in K^\perp\cap(\F^a\otimes J)$.
+\item Let $\pi$ be the projection $\F^a\otimes J\to(\F^a/M)\otimes J$. It kills $U$, so $\pi(D)=\pi(T)$.
+\item As $T$ ranges over $\F^a\otimes J_0$, $\pi(T)$ fills $(\F^a/M)\otimes J_0$, which has dimension $(a-s)j$. So $\pi(K^\perp\cap(\F^a\otimes J))$ has dimension at least $(a-s)j$.
+\item The kernel of $\pi$ on $K^\perp\cap(\F^a\otimes J)$ is $K^\perp\cap(M\otimes J)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{caution}
+These variants are false in general, and counterexamples exist in $2\times3$ and $3\times2$: $J_0$ replaced by $J$, the right side replaced by $d'_{J_0}$, and the version without the quotient, $n\cdot j\le d'_J$.
+\end{caution}
+
+\begin{lemma}{5.5}[rank of column evaluation]
+In the setting of Lemma~5.3, $nj\le sb+d'_{J_0}$.
+\end{lemma}
+\begin{proof}
+The map $C\mapsto C|_{J_0}$ on $K$ has rank $nj-d'_{J_0}$. Its kernel contains $Z$, and $Z$ has codimension at most $sb$ in $K$.
+\end{proof}
+
+\section{Iterated tables and several times}
+
+\paragraph{Normalize.} Let $e\ge0$ and assume the budget $L(\MM_n)\le(2+e)N$, so $\sigma=eN$ and $\eta/n=e+3/n$. Fix a real $h\ge e+3/n$. For a time $\tau'\in[0,1)$ with $t':=\lfloor\tau'N\rfloor<N$, put $U(z):=1-\tau'-z$ and $B_1(z):=\min(1,h/U(z))$ when $U(z)>0$.
+
+\begin{definition}[tables]
+Let $Z_{\mathrm{grid}}\subset[0,1]$ be a finite set. Define $A_0$ on $Z_{\mathrm{grid}}$ by:
+\begin{itemize}
+\item if $U(z)\le0$: $A_0(z):=\min(\tau',z)$;
+\item if $U(z)>0$: $A_0(z):=\min\bigl(\tau',z,B_1(z),h+\max_{0\le w\le B_1(z)}w(1-U(z)-h-w)\bigr)$.
+\end{itemize}
+For each $z$ with $U(z)>0$, fix finitely many intervals $[l_k,r_k]$ with $0\le l_k<r_k\le1$ and $r_k\in Z_{\mathrm{grid}}$ that cover $[0,B_1(z)]$. Put
+\[
+A_{i+1}(z):=\min\Bigl(A_i(z),\ \max_k\bigl[(1-l_k)\bigl(h+\min(r_k,A_i(r_k)/(1-z))\bigr)-l_k\cdot U(z)\bigr]\Bigr),
+\]
+and $A_{i+1}(z):=A_i(z)$ when $U(z)\le0$. Any upper bounds of these quantities may be used instead.
+\end{definition}
+
+\begin{lemma}{6.1}[tables are valid]
+Under the budget, for every $i\ge0$ and $z\in Z_{\mathrm{grid}}$:
+\begin{itemize}
+\item every row space $M$ of dimension $\le zn$ satisfies $d_M(t')\le N\cdot A_i(z)$;
+\item every column space $Q$ of dimension $\le zn$ satisfies $d'_Q(t')\le N\cdot A_i(z)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Induction on $i$, for rows and columns simultaneously. Put $s:=\dim M$, $\beta:=b/n$, $D:=d_M/N$. Note $u/n\ge U(z)$, because $t'\le\tau'N$ and $s\le zn$.
+
+\emph{$i=0$.}
+\begin{enumerate}
+\item $d_M\le\dim K^\perp=t'\le\tau'N$ and $d_M\le ns\le zN$.
+\item If $U(z)>0$, then $u>0$. By (A1), $\beta\le h/U$, and $\beta\le1$, so $\beta\le B_1$.
+\item By (A2), $D\le\eta/u\le h/U$. Also $D\le z\le1$, so $D\le B_1$ is valid.
+\item By (A2) again, $D\le\beta(1-u/n-\beta)+(1-\beta)\eta/n\le h+\beta(1-U-h-\beta)$, which is at most the quadratic maximum over $w\in[0,B_1]$.
+\end{enumerate}
+
+\emph{$i\to i+1$.} Assume $U(z)>0$.
+\begin{enumerate}
+\item Choose $k$ with $l_k\le\beta\le r_k$. Then $\dim J=b\le r_kn$.
+\item The column form of the hypothesis at $r_k$ gives $d'_J\le N\cdot A_i(r_k)$.
+\item By (P$\star$), $(n-s)j\le d'_J$, so $j/n\le A_i(r_k)/(1-z)$. Note that $z<1$ because $U>0$. Also $j\le b\le r_kn$.
+\item By (B), $D\le(1-\beta)(j/n+\eta/n)-\beta\cdot u/n\le(1-l_k)\bigl(h+\min(r_k,A_i(r_k)/(1-z))\bigr)-l_kU(z)$.
+\end{enumerate}
+Columns are symmetric.
+\end{proof}
+
+The table value $A_i(r_k)$ is read at the right endpoint $r_k$ of the interval: that is what the proof uses. The tables are not claimed to be monotone in $z$.
+
+\begin{lemma}{6.2}[several times]
+For one chain and one fixed $M$, $d_M(t)\le d_M(t')+\max(0,t-t')$ for all $t,t'<N$. The same holds for $d'_Q$.
+\end{lemma}
+\begin{proof}
+$K_{i+1}^\perp\supset K_i^\perp$ with dimension larger by exactly one. So $\dim(K_i^\perp\cap V)$ is nondecreasing in $i$ and grows by at most $1$ per step.
+\end{proof}
+
+Consequently, let tables be computed at times $\tau_1,\dots,\tau_m$ and at the final time $\tau$, all using the same chain. Then for $t=\lfloor\tau N\rfloor$ and every row space $M$ with $\dim M\le zn$,
+\[
+d_M(t)/N\le D(z):=\min\Bigl(A^{(\tau)}(z),\ \min_v\bigl[A^{(\tau_v)}(z)+\max(0,\tau-\tau_v)+1/N\bigr]\Bigr),
+\]
+because $(t-t_v)/N\le\tau-\tau_v+1/N$.
+
+\section{From the tables to the agreement}
+
+\begin{lemma}{7.1}[terminal bound]
+Under the budget, with $n\ge n_0\ge14$, let $t=\lfloor\tau N\rfloor$ with $\tau\in(0,1)$, and let $D(z)$ be valid on a grid as in Section~6 \textup(that is, $d_M(t)/N\le D(z)$ for every grid point $z$ and every row space $M$ with $\dim M\le zn$\textup). Let $H$ be any upper bound, over all $x\in[0,1]$, of
+\[
+(1-x)^2/4+\min\bigl(\tau,\ \min\{D(z)+x(1-z+1/n_0): z\text{ in the grid},\ z\ge x+1/n_0\}\bigr).
+\]
+Then
+\[
+L(\MM_n)/N\ge\tau-1/N+(1-H-1/n)/\lambda.
+\]
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item Let $D_0:=K_t^\perp$ and $a_r:=\#\{T\in D_0:\rank T=r\}$. Put $x:=r/n$.
+\item Bound $a_r$. For a grid point $z\ge x+1/n_0$, put $s:=\lfloor zn\rfloor$. Then $s\ge zn-1$ and $zn\ge r+n/n_0\ge r+1$, so $s\ge r$ and $r(n-s)/N\le x(1-z+1/n_0)$.
+\item By Lemma~3.5(D) and the validity of $D$: $a_r\le4\cdot2^{N(D(z)+x(1-z+1/n_0))}$. Also $a_r\le2^t\le4\cdot2^{\tau N}$.
+\item By Lemma~3.5(E): $\Pr[XY\in D_0]\le\sum_ra_r\cdot16(n+1)\cdot2^{-N+(n-r)^2/4}\le64(n+1)^2\cdot2^{-(1-H)N}$.
+\item For $n\ge14$, $64(n+1)^2\le2^n$. This holds at $n=14$ ($14400\le16384$), and $((n+2)/(n+1))^2<2$.
+\item By Lemmas~3.2 and~3.1, $L(K_t)\ge((1-H)N-n)/\lambda$. Apply Lemma~4.1 with $G_t\ge t\ge\tau N-1$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Proof of Theorem 1}
+
+Parameters (Certificate C; checked by \texttt{verify.py}):
+\begin{itemize}
+\item $e=1/128$ and $n_0=10^6$;
+\item final time $\tau=2593/10000$;
+\item additional times $\tau_v\in\{2200,2240,\dots,2560\}/10000$ (ten values);
+\item three iterations of the table recursion;
+\item $z$-grid of step $1/10000$; the cover intervals are consecutive grid intervals $[z_m,z_{m+1}]$ covering $[0,B_1(z)]$;
+\item $x$-intervals of length $1/20000$;
+\item fixed point with scale $10^9$, every quantity rounded up;
+\item $h:=\lceil(e+3/n_0)\cdot10^9\rceil/10^9\ge e+3/n$ for all $n\ge n_0$;
+\item $1/N$ and $1/n$ replaced by their upper bounds $\lceil10^9/n_0^2\rceil/10^9$ and $\lceil10^9/n_0\rceil/10^9$;
+\item $\lambda$ replaced by $\lambda'=41504/100000\ge\lambda$, since $3^{100000}>2^{158496}$.
+\end{itemize}
+On each $x$-interval $[\mathrm{lo},\mathrm{hi}]$:
+\begin{itemize}
+\item the term $(1-x)^2/4$ is bounded by its value at $\mathrm{lo}$;
+\item the admissible $z$ are those with $z\ge\mathrm{hi}+1/n_0$;
+\item $x(1-z+1/n_0)$ is bounded by its value at $\mathrm{hi}$.
+\end{itemize}
+So $H$ bounds the expression of Lemma~7.1 for every $x$ in $[0,1]$, including $x=1$.
+
+\begin{proof}[Proof of Theorem~1]
+\begin{enumerate}
+\item Suppose $L(\MM_n)\le(2+1/128)N$ for some $n\ge10^6$.
+\item Lemmas~6.1 and~6.2 make the integer tables (divided by $10^9$) valid bounds.
+\item The computation gives $H=274218433/10^9$ and $1-H-1/n_0>0$.
+\item Lemma~7.1 then gives $L(\MM_n)/N\ge\tau-1/n_0^2+(1-H-1/n_0)/\lambda'=2+1/128+\Delta$ with $\Delta=243559373703/1297000000000000>0$. This is a contradiction.
+\item Every number in the certificate depends only on $n_0$ and bounds the true quantity for every $n\ge n_0$. So the single computation covers all $n\ge10^6$. \qedhere
+\end{enumerate}
+\end{proof}
+
+$\Delta$ is the margin of the contradiction. It is not an amount that may be added to the constant $1/128$.
+
+\section{Proof of Theorem 3}
+
+Parameters (Certificate B; checked by \texttt{verify.py}): $\tau=113/500$, and the ten values $z\in\{440,\allowbreak 490,\allowbreak 523,\allowbreak 555,\allowbreak 600,\allowbreak 640,\allowbreak 670,\allowbreak 690,\allowbreak 705,\allowbreak 708\}/1000$. The pairs $(e,n_0)$ are $(1/1400,1200)$, $(1/400,2500)$, $(1/300,10^4)$, $(1/280,2\cdot10^4)$ and $(1/270,2\cdot10^5)$. Put $h:=e+3/n_0$, $U:=1-\tau-z>0$ and $B_1:=\min(1,h/U)$.
+
+\begin{proof}[Proof of Theorem~3]
+\begin{enumerate}
+\item For each $z$, the following quantities bound $d_M/N$ for all row spaces $M$ of dimension $\le zn$ at time $t=\lfloor\tau N\rfloor$:
+  \begin{itemize}
+  \item $\tau$;
+  \item $h/U$;
+  \item $h+w(1-U-h-w)$, with $w=\max(0,\min(B_1,(1-U-h)/2))$ the maximizer;
+  \item if $B_1<1-\tau$: $h+h/(1-\tau-B_1)+\max(0,z-U)\cdot B_1$.
+  \end{itemize}
+  The first three are as in Lemma~6.1 (case $i=0$).
+\item For the last one, let $J_0$ be as in Lemma~5.3 with $j:=\dim J_0\le b\le B_1n$. The transposed (A2) at the column space $J_0$, whose $u'/n$ is at least $1-\tau-B_1>0$, gives $d'_{J_0}/N\le h/(1-\tau-B_1)$.
+\item By Lemma~5.5, $j/n\le(s/n)\beta+h/(1-\tau-B_1)$.
+\item By (B), $D\le(1-\beta)(j/n+\eta/n)-\beta\cdot u/n\le j/n+h-\beta U\le h+h/(1-\tau-B_1)+\beta(z-U)$.
+\item Each $z$ gives the line $x\mapsto D(z)+x(1-z+1/n_0)$, valid for $x\le z-1/n_0$. Together with the constant line $\tau$, valid everywhere, these lines play the role of Lemma~7.1.
+\item Between consecutive points of the set $\{0,1,\text{line endpoints},\text{pairwise intersections of lines}\}$, the lower envelope is a single line. So the objective $(1-x)^2/4+\text{envelope}$ is convex there, and its supremum is attained at an endpoint.
+\item At an endpoint where a line stops being valid, the certificate evaluates both the one-sided values; the larger is the right limit, with the line removed. So the maximum $H$ over this finite set bounds the objective on all of $[0,1]$.
+\item Exact rational arithmetic gives $\Delta=\tau-1/n_0^2+(1-H-1/n_0)/\lambda'-2-e>0$ for each row of the table. The argument of Section~8 then concludes. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Proof of Theorem 2}
+
+Fix $n\ge400$. Put $\Delta:=\lfloor n/100\rfloor$, $r:=\Delta+1$ and $B_2:=2N+\Delta$. Suppose $L(\MM_n)\le B_2$. By Lemma~4.1, the fixed chain then satisfies
+\[
+i+L(K_i)\le B_2\ \text{ for all }i<N\qquad(\text{``the chain is loaded''}).
+\]
+For $q\ge0$ put $t_q:=qn+r$ and $s_0(q):=n-q-r-1$.
+
+\begin{lemma}{10.1}[Lemma A]
+Let $n\ge2$, $t=qn+r$ with $1\le r\le n-1$, and let $K\subseteq\F^{n\times n}$ have codimension $t$. Assume:
+\begin{itemize}
+\item[\textup{(i)}] $\chainop(K)\le2n-q-1$;
+\item[\textup{(ii)}] every column functional is alive in $K$.
+\end{itemize}
+Then for every $M$ with $W=K[M]\ne0$, in the notation of Section~5 \textup($J$ the column kernel of $W$, $b:=\dim J$, $Z$, $M_0$, $v$, $J_0$\textup),
+\[
+b(n-q-s)\le r+(n-b)v-d_M\le r.
+\]
+Assume moreover:
+\begin{itemize}
+\item[\textup{(iii)}] every row functional is alive in $K$.
+\end{itemize}
+Then for every $M$ with $s\le s_0:=n-q-r-1$, the space $K[M]$ is nonzero, all its column functionals are alive \textup($b=0$\textup), and $d_M\le r$. The transposed statement also holds.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item Let $J_0:=\{\nu\in J: Z\nu=0\}$. Play $P(0,J_0)$; it is valid by (ii) and its destination contains $Z$.
+\item Then play $P(M_1,J_1)$, with $M=M_0\oplus M_1$ and $J=J_0\oplus J_1$. $Z$ witnesses validity and $W$ survives, exactly as in Lemma~5.2.
+\item These moves drop $b+s-v$ directions. Lemma~2.1, column orientation with $\gamma(W)=n-b$, gives $\chainop(K)\ge n+s-v-1+\lceil\dim W/(n-b)\rceil$.
+\item By (i), $\dim W\le(n-b)(n-q-s+v)$. Insert $\dim W=n(n-s-q)-r+d_M$ to get $b(n-q-s)+d_M\le r+(n-b)v$. Lemma~5.1 then gives the displayed bound.
+\item Now let $s\le s_0$. Then $n-q-s\ge r+1$ and $\dim W\ge n(r+1)-r>0$. So $b(r+1)\le r$, hence $b=0$.
+\item Then $Z=K$ and $M_0=M\cap(\text{dead rows of }K)=0$ by (iii), so $v=0$ and $d_M\le r$. \qedhere
+\end{enumerate}
+\end{proof}
+
+At a time $t_q$ of a loaded chain, $n\cdot\chainop(K_{t_q})\le L(K_{t_q})\le B_2-t_q=n(2n-q)-1$. Since $\chainop$ is an integer, this is (i). The choice $r=\Delta+1$ is made for this step.
+
+\begin{lemma}{10.2}[Lemma B, propagation of full support; full support means that every nonzero row and column functional is alive]
+Assume the chain is loaded and $K_{t_q}$ has all rows and columns alive. Assume also:
+\begin{itemize}
+\item $1\le r\le n-1$;
+\item $s_0(q)\ge2$;
+\item $n-q-2\ge0$;
+\item $\min(n-r-1,\ n-q-2r-2)\ge r+1$.
+\end{itemize}
+Then $K_{t_{q+1}}$ has all rows and columns alive.
+\end{lemma}
+\begin{proof}
+Let $K:=K_{t_q}$, take a nonzero row functional $m$, and put $W_0:=K[\langle m\rangle]$. By Lemma~10.1, every space of dimension $\le s_0$ satisfies $d\le r$.
+
+(a) Weight of $m$. $u_0:=\dim(m^TK)=n-d_{\langle m\rangle}\ge n-r$.
+
+(b) Row weights in $W_0$. For $\ell$ independent of $m$, the weight of $\ell$ in $W_0$ is $\dim K[\langle m\rangle]-\dim K[\langle m,\ell\rangle]=n+d_{\langle m\rangle}-d_{\langle m,\ell\rangle}\ge n-r$. This uses $s=2\le s_0$.
+
+(c) Column weights in $W_0$. Every nonzero $\nu$ satisfies $w:=\dim(W_0\nu)\ge s_0$.
+\begin{itemize}
+\item Suppose instead $w\le s_0-1$. Choose row functionals $\ell_1,\dots,\ell_w$ that restrict to a dual basis on the $w$-dimensional space $W_0\nu$. They are independent of $m$, because $m$ vanishes on $W_0\nu$.
+\item $M:=\langle m,\ell_1,\dots,\ell_w\rangle$ then has dimension $w+1\le s_0$, and $K[M]\nu=0$. This contradicts Lemma~10.1.
+\end{itemize}
+So in $W_0$ every row direction outside $\langle m\rangle$ and every column direction has weight $\ge s_0$. Note $s_0\le n-r$.
+
+Now suppose $m$ is dead at time $t_{q+1}$; columns are handled by transposition.
+\begin{enumerate}
+\item Put $t_{\mathrm{mid}}:=(q+1)n-1$ and $u(i):=\dim(m^TK_i)$. This is nonincreasing and drops by at most $1$ per step.
+\item From $t_{\mathrm{mid}}-t_q=n-1-r$: $u_{\mathrm{mid}}\ge u_0-(n-1-r)\ge1$. From $u(t_{q+1})=0$ and $t_{q+1}-t_{\mathrm{mid}}=r+1$: $u_{\mathrm{mid}}\le r+1$.
+\item Let $W_{\mathrm{mid}}:=K_{t_{\mathrm{mid}}}[\langle m\rangle]\subseteq W_0$. Then $\dim W_0-\dim W_{\mathrm{mid}}=(n-1-r)-u_0+u_{\mathrm{mid}}\le r$. Let $w_{\mathrm{mid}}$ be the least weight in $W_{\mathrm{mid}}$ of a nonzero column functional or of a row functional outside $\langle m\rangle$. Since weights drop by at most the codimension, $w_{\mathrm{mid}}\ge s_0-r=n-q-2r-1$.
+\item Since $m$ is alive in $K_{t_{\mathrm{mid}}}$, $P(\langle m\rangle,0)$ gives $L(K_{t_{\mathrm{mid}}})\ge n+L(W_{\mathrm{mid}})$.
+\item Put $k_0:=\min(n-u_{\mathrm{mid}},\ w_{\mathrm{mid}}-1)$. Apply Lemma~1.2 $k_0$ times from $W_{\mathrm{mid}}$. This gives $L(W_{\mathrm{mid}})\ge k_0+L(W')$ for a subspace $W'\subseteq W_{\mathrm{mid}}$ of codimension $k_0$. We have $\dim W'\ge\dim W_{\mathrm{mid}}-(n-u_{\mathrm{mid}})=N-t_{\mathrm{mid}}-n=n(n-q-2)+1\ge1$.
+\item Every direction of $W'$ has weight $\ge w_{\mathrm{mid}}-k_0\ge1$, so all $n$ columns are alive: $\gamma(W')=n$. Lemma~2.1 gives $\chainop(W')\ge n-1+\lceil\dim W'/n\rceil\ge2n-q-2$.
+\item Hence $t_{\mathrm{mid}}+L(K_{t_{\mathrm{mid}}})\ge(q+1)n-1+n+k_0+n(2n-q-2)=2N-1+k_0$. Loadedness gives this $\le2N+r-1$, so $k_0\le r$.
+\item But $k_0\ge\min(n-r-1,\ n-q-2r-2)\ge r+1$. This is a contradiction. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~2]
+\begin{enumerate}
+\item Put $q_{\max}:=\lfloor n/4\rfloor$. At time $t_0=r\le n-1$ all rows and columns are alive: a dead row $m$ would force $m\otimes\F^n\subseteq K^\perp$, so the codimension would be $\ge n$.
+\item For $n\ge400$ and $0\le q\le q_{\max}$ we have $r\le n/100+1$. Hence:
+  \begin{itemize}
+  \item $s_0(q)\ge3n/4-n/100-2\ge2$;
+  \item $n-q-2\ge0$;
+  \item $n-r-1\ge r+1$;
+  \item $n-q-2r-2\ge(73/100)n-4\ge r+1$.
+  \end{itemize}
+\item Lemma~10.2 propagates full support from $t_0$ up to $t_{q_{\max}}=:T$. Lemma~10.1 at time $T$ gives $d_R\le r$ for every $R$ of dimension $\le s_0:=s_0(q_{\max})$.
+\item For $\dim R=s>s_0$, choose $R_0\subset R$ of dimension $s_0$. Then $d_R\le d_{R_0}+n(s-s_0)\le r+n(s-s_0)$.
+\item Let $\pi_s:=\Pr[\rank X=s]$. By Lemma~3.3,
+\[
+\agr(F_{K_T})\le\sum_{s\le s_0}\pi_s2^{r-ns}+\sum_{s>s_0}\pi_s2^{r-ns_0}\le2^r\agr(\MM_n)+2^{r-ns_0}.
+\]
+Here $\agr(\MM_n)=\sum_s\pi_s2^{-ns}$, by Lemma~3.3 with $K^\perp=0$.
+\item By Lemma~3.4, $\pi_s2^{-ns}\le4\cdot2^{-(N-ns+s^2)}\le4\cdot2^{-3N/4}$, so $\agr(\MM_n)\le4(n+1)\cdot2^{-3N/4}$.
+\item Also $ns_0\ge n(3n/4-r-1)$ and $4(n+1)\le2^{n(r+1)}$. So $\agr(F_{K_T})\le2^{-3N/4+n(r+1)+r+1}$, and
+\[
+\log(1/\agr)\ge3N/4-n(n/100+2)-n/100-2\ge(37/50)N-3n.
+\]
+\item $\lambda<5/12$ because $2^{19}<3^{12}$. Also $T\ge N/4-n$. By Lemmas~4.1 and~3.1,
+\[
+L(\MM_n)\ge T+L(K_T)\ge N/4-n+(12/5)\bigl((37/50)N-3n\bigr)=(1013/500)N-(41/5)n.
+\]
+\item This exceeds $2N+n/100\ge B_2$ exactly when $(13/500)n>821/100$, that is, for $n\ge316$. So it holds for $n\ge400$, contradicting $L(\MM_n)\le B_2$.
+\item Hence $L(\MM_n)\ge B_2+1$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remarks}
+\leavevmode
+\begin{itemize}
+\item The same closed-form chain works for every $n\ge316$: the four conditions of Lemma~10.2 also hold there.
+\item Evaluating the sum in step~5 exactly with integers, instead of the coarse bound, extends the conclusion to all $n\ge125$.
+\item With $\Delta=0$ and $q$ re-optimized, the same derivation gives $2n^2+1$ for $n=40,43,44,45$ and all $n\ge47$.
+\item \texttt{STATEMENTS.md} records the check level of these extensions. They are not used here.
+\item For $n\ge1{,}200$, Theorem~3 is stronger.
+\end{itemize}
+\end{remarks}
+
+\section{Scope and limits}
+
+\begin{enumerate}
+\item \emph{Only the constant moves; the exponent does not.} All results are lower bounds of the form $c\cdot n^2$ (or $2n^2+O(n)$). Nothing here gives a lower bound $n^{2+\delta}$: not on the AND count, and not on the total gate count of general Boolean circuits.
+\item \emph{The model is fixed throughout:}
+  \begin{itemize}
+  \item fan-in-2 AND gates over $\F$;
+  \item XOR gates and constants free;
+  \item exact computation on all $2^{2n^2}$ inputs.
+  \end{itemize}
+  A circuit over $\{\mathrm{AND},\mathrm{OR},\mathrm{NOT}\}$ with $s$ binary gates gives an XOR--AND circuit with at most $s$ AND gates ($\mathrm{OR}(x,y)=x+y+xy$). So the bounds also bound the number of binary gates of such circuits. They say nothing about circuits that are correct only on some inputs, or with errors.
+\item \emph{Ranges of $n$:}
+  \begin{itemize}
+  \item Theorem~1 states nothing for $n<10^6$.
+  \item Theorem~2 states nothing for $n<400$. The closed form also works for $316\le n<400$ (Section~10).
+  \item For small $n$ the derivations of this note simply do not reach; this does not mean that the bounds are false there. With $\Delta=0$, the derivation of Section~10 gives $2n^2+1$ for $n=40,43,44,45$ and all $n\ge47$ (Remarks in Section~10), but not for the other $n\le46$. No claim is made that any method fails below these thresholds.
+  \item The bound $L(\MM_n)\ge2n^2+1$ for all $n\ge38$ passed checks by both model families, but it rests on a separate derivation and is not proved in this note.
+  \end{itemize}
+\item \emph{Not optimal.} The constants and thresholds are not optimal, and no optimality is claimed. A certificate margin ($\Delta$ in Sections~8 and~9) is the margin of a contradiction. It is not an amount that may be added to the constant.
+\item \emph{Hypotheses that must not be dropped:}
+  \begin{itemize}
+  \item Lemmas~5.3, 6.1 and~6.2 hold only under the budget assumption, and only for the spaces $K_t$ of the one fixed descending chain of Lemma~4.1. They do not hold for arbitrary subspaces of codimension $t$.
+  \item The two gains $G_t\ge t+nA_t-2n$ and $G_t\ge t+nB_t-2n$ are used separately; a two-sided gain $n(A+B)$ is never claimed.
+  \item Lemma~10.1 needs the chain bound (i), the liveness hypotheses and $r\ge1$. It must not be applied at times $t=qn$, where $r=0$.
+  \item Lemma~10.2 uses loadedness at all times of the chain, not at a single time.
+  \end{itemize}
+\item \emph{Two reading rules for the tables:}
+  \begin{itemize}
+  \item The tables $A_i(z)$ are not claimed to be monotone in $z$. They are read at the right endpoints $r_k$, exactly as in Lemma~6.1.
+  \item Lemma~5.4 must be used in the exact form (P$\star$).
+  \end{itemize}
+\item \emph{Small-size computations are sanity checks, not proofs.} These include exhaustive checks of the moves and of the floor-chain lemma on frames up to $3\times3$, and the $n=2$ checks. Every general statement rests on the proofs above.
+\item \emph{Limit of the certificate type (Proposition~11.1).} No certificate of the type of Section~8 can certify a budget $e\ge9479/341503$ ($<1/36$); this is a statement about the type only, not about $L(\MM_n)$.
+
+\begin{proposition}{11.1}[limit of the certificate type]
+Let $\lambda=\log(4/3)$ and $C:=1/4+3/(4\lambda)$. Fix:
+\begin{itemize}
+\item $e\ge0$ and $h\ge e$;
+\item a final time $0\le\tau\le1$ and finitely many times $0\le\tau_v\le1$;
+\item for each time $\tau'$, tables $A_i^{(\tau')}$ as in Section~6, with any number of iterations and any finite covers of $[0,B_1(z)]$ by intervals $0\le l_k<r_k\le1$ whenever $U(z)>0$;
+\item nonnegative shifts $\delta_v\ge0$.
+\end{itemize}
+Put $D(z):=\min\bigl(A^{(\tau)}(z),\ \min_v[A^{(\tau_v)}(z)+\max(0,\tau-\tau_v)+\delta_v]\bigr)$. Note that the final time $\tau$ itself carries shift $0$. Let $H$ be an upper bound, over $x\in[0,1]$, of
+\[
+(1-x)^2/4+\min\Bigl(\tau,\ \inf_{z\in[x,1]}\bigl[D(z)+x(1-z)\bigr]\Bigr),
+\]
+and put $v:=\tau+(1-H)/\lambda$. If $v>2+e$, then $e<1-2/C<9479/341503<1/36$.
+
+The same holds for the finite-$n_0$ certificates of Section~8, for every $n_0\ge1$: in those, $h\ge e+3/n_0$, $\lambda'\ge\lambda$, admissible $z$ satisfy $z\ge x+1/n_0$, and all rounding is upward. Their left-hand side is still below $v$, because the bound $H\ge\tau$ at $x=1$ involves no $1/N$ loss: no $z$ is admissible there, and the term $\min(\tau,\cdot)$ equals $\tau$.
+
+So no choice of parameters, iterations, times, grids or threshold in this certificate type yields $L(\MM_n)>(2+9479/341503)n^2$, in particular not $(2+1/36)n^2$.
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item Table floor. $A_i(z)\ge\min(\tau',z,h)$ for all $i$ and $z$.
+  \begin{itemize}
+  \item For $i=0$: when $U(z)\le0$, $A_0=\min(\tau',z)$. When $U(z)>0$, we have $h/U\ge h$ (since $0<U\le1$) and the quadratic term is $\ge h$ (take $w=0$).
+  \item For $i\to i+1$: some cover interval contains $\beta=0$, so it has $l_k=0$. Its term is $h+\min(r_k,A_i(r_k)/(1-z))\ge h$, because $A_i\ge0$ by induction.
+  \end{itemize}
+\item The times do not help. For $\tau_v\le\tau$: $\min(\tau_v,z,h)+\tau-\tau_v\ge\min(\tau,z,h)$. For $\tau_v>\tau$: $\min(\tau_v,z,h)\ge\min(\tau,z,h)$. So $D(z)\ge\min(z,g)$ with $g:=\min(h,\tau)$.
+\item Envelope.
+  \begin{itemize}
+  \item $z\mapsto\min(z,g)+x(1-z)$ is concave on $[x,1]$, so its infimum is attained at $z=x$ or $z=1$. At $x_g:=1-\sqrt{1-g}\le g$, both endpoint values equal $g$.
+  \item Hence $H\ge(1-x_g)^2/4+g=1/4+3g/4$.
+  \item At $x=1$: $A^{(\tau')}(1)=\tau'$, because $U(1)\le0$. So $D(1)\ge\tau$, and $H\ge\tau$.
+  \end{itemize}
+\item Case $g=\tau\le h$. $v\le\tau+(3/4)(1-\tau)/\lambda\le3/(4\lambda)<2$, using $3/8<\lambda<3/4$.
+\item Case $g=h<\tau$. $v\le\varphi(\tau):=\tau+(1-\max(\tau,1/4+3h/4))/\lambda$.
+  \begin{itemize}
+  \item $\varphi$ increases up to $\tau^*:=1/4+3h/4$ and decreases after it, because $1-1/\lambda<0$.
+  \item So $v\le C-(3/4)(1/\lambda-1)h\le C-(3/4)(1/\lambda-1)e$.
+  \item Then $v>2+e$ gives $eC<C-2$.
+  \end{itemize}
+\item Numbers. $\lambda>41503/100000$, because $3^{100000}<2^{158497}$. So $C<341503/166012$ and $1-2/C<9479/341503$. Finally $9479\cdot36=341244<341503$. \qedhere
+\end{enumerate}
+\end{proof}
+
+This proposition concerns only the type of certificate above: these tables, the linear time shift, this envelope, and the terminal gain $G_t\ge t$. It is not an upper bound on $L(\MM_n)$. It says nothing about other inequalities: the stronger second term of Lemma~5.4, longer chains of moves, or terminal gains of the form $G_t\ge t+n\cdot\max(A,B)-2n$. Within the type, the largest attainable $e$ is not determined: it lies somewhere between $1/128$ (Section~8) and $9479/341503$. Failed attempts at $1/127$ with particular parameters are not a limit statement.
+
+\item \emph{Novelty.} Novelty and priority are not asserted (see the related-work paragraph in Section~0.3).
+\item \emph{Field.} Everything is over $\F$. The circuit lemmas and the counting are specific to $\F$ as written.
+\end{enumerate}

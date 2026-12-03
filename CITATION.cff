@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+type: software
+title: "Multiplicative Complexity of Matrix Multiplication over F_2 Exceeds 2n^2"
+abstract: >-
+  In the model of XOR-AND circuits over F_2 (fan-in-2 AND gates, XOR and
+  constants free, exact on all inputs, no restriction on depth or degree),
+  n x n matrix multiplication needs at least 2n^2 + floor(n/100) + 1 AND
+  gates for every n >= 400, and more than (2 + 1/128) n^2 AND gates for every
+  n >= 10^6. Earlier bounds of 2n^2 or more are for bilinear or quadratic
+  circuits. The n >= 400 theorem is machine-checked in Lean 4; the larger
+  constants are certified by an independent exact-arithmetic verifier.
+  Developed with AI assistance and checked by AI models of two families;
+  not peer-reviewed.
+authors:
+  - given-names: Yuki
+    family-names: Obuchi
+version: 1.0.0
+date-released: 2026-12-04
+repository-code: "https://github.com/ObuchiYuki/f2-matmul-and-complexity"
+url: "https://github.com/ObuchiYuki/f2-matmul-and-complexity"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - multiplicative complexity
+  - matrix multiplication
+  - AND gates
+  - circuit lower bounds
+  - Lean 4
