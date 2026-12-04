@@ -15,7 +15,12 @@ abstract: >-
 authors:
   - given-names: Yuki
     family-names: Obuchi
-version: 1.0.0
+version: 1.0.1
+doi: 10.5281/zenodo.24809595
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24809595
+    description: "Concept DOI (all versions)"
 date-released: 2026-12-04
 repository-code: "https://github.com/ObuchiYuki/f2-matmul-and-complexity"
 url: "https://github.com/ObuchiYuki/f2-matmul-and-complexity"

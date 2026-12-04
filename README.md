@@ -4,9 +4,11 @@
 
 [![verify](https://github.com/ObuchiYuki/f2-matmul-and-complexity/actions/workflows/verify.yml/badge.svg)](https://github.com/ObuchiYuki/f2-matmul-and-complexity/actions/workflows/verify.yml)
 [![lean](https://github.com/ObuchiYuki/f2-matmul-and-complexity/actions/workflows/lean.yml/badge.svg)](https://github.com/ObuchiYuki/f2-matmul-and-complexity/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24809595.svg)](https://doi.org/10.5281/zenodo.24809595)
 
 **Author:** Yuki Obuchi  
 **First published:** 2026-12-04  
+**DOI:** [10.5281/zenodo.24809595](https://doi.org/10.5281/zenodo.24809595) (all versions; per-version DOIs are listed on Zenodo)  
 **Status:** research note (not peer-reviewed). Theorem 2 is machine-checked in Lean 4 ([lean/](lean/)); Theorems 1 and 3 are certified by an independent exact-arithmetic verifier ([verify.py](verify.py)).
 
 ## The model
@@ -93,7 +95,7 @@ python3 verify.py --deep   # adds the 3×3 enumeration, about 12 minutes
 
 Use GitHub's "Cite this repository" button, or see [CITATION.cff](CITATION.cff).
 
-> Yuki Obuchi. *Multiplicative Complexity of Matrix Multiplication over F_2 Exceeds 2n².* Research note, 2026. https://github.com/ObuchiYuki/f2-matmul-and-complexity
+> Yuki Obuchi. *Multiplicative Complexity of Matrix Multiplication over F_2 Exceeds 2n².* Research note, 2026. Zenodo. https://doi.org/10.5281/zenodo.24809595
 
 ## License
 
